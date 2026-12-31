@@ -1,0 +1,690 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year 2027</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;900&family=Great+Vibes&family=Outfit:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+/* Original styling */
+:root {
+ --gold:#f6c56a;
+ --cream:#fff3d4;
+ --rose:#ff86bd;
+ box-sizing:border-box;
+ color-scheme:dark;
+ background:#04051a;
+}
+
+* {
+ box-sizing:border-box;
+ margin:0;
+}
+
+body {
+ background:
+ radial-gradient(90% 40% at 15% 25%,#35135c88,transparent),
+ radial-gradient(80% 35% at 90% 65%,#12306a99,transparent),
+ linear-gradient(#02030c,#0a0f33 35%,#1c0b38 70%,#03030d);
+ color:var(--cream);
+ font:300 17px/1.6 Outfit,system-ui,sans-serif;
+ overflow-x:hidden;
+}
+
+canvas {
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ z-index:5;
+}
+
+section {
+ min-height:90vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:80px 20px;
+ gap:24px;
+ position:relative;
+}
+
+h1,h2,.big {
+ font-family:Cinzel,Georgia,serif;
+ line-height:1.1;
+ background:linear-gradient(100deg,#b9802f,#fff6d8,#f6c56a,#ff9fcb,#f6c56a);
+ background-size:250%;
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ animation:shine 6s linear infinite;
+ filter:drop-shadow(0 0 18px #f6c56a77);
+}
+
+h1 {
+ font-size:clamp(2.4rem,10vw,6.5rem);
+ animation:shine 6s linear infinite,pop 1.2s cubic-bezier(.2,1.6,.4,1);
+}
+
+h2 {
+ font-size:clamp(2rem,7vw,3.8rem);
+}
+
+.script {
+ font-family:'Great Vibes',cursive;
+ font-size:clamp(1.8rem,6vw,2.8rem);
+ color:var(--gold);
+}
+
+.big {
+ font-size:clamp(3rem,15vw,11rem);
+ font-weight:900;
+}
+
+.count {
+ font:900 40vmin Cinzel,serif;
+ color:var(--cream);
+ text-shadow:0 0 50px var(--gold);
+ animation:count 1s both;
+}
+
+.glass {
+ background:linear-gradient(145deg,#ffffff17,#ffffff05);
+ border:1px solid #f6c56a55;
+ box-shadow:0 0 28px #f6c56a22,inset 0 0 20px #ffffff0a;
+ backdrop-filter:blur(9px);
+ border-radius:22px;
+ padding:24px;
+}
+
+button,.btn {
+ font:500 1rem Outfit,sans-serif;
+ color:#1b0d22;
+ background:linear-gradient(120deg,#ffe7ad,#f0b14c);
+ border:0;
+ border-radius:99px;
+ padding:13px 26px;
+ cursor:pointer;
+ box-shadow:0 0 26px #f6c56a66;
+ text-decoration:none;
+ transition:transform .2s;
+}
+
+button:hover,.btn:hover {
+ transform:scale(1.06);
+}
+
+.sound {
+ position:fixed;
+ right:12px;
+ top:12px;
+ z-index:10;
+ padding:8px 16px;
+}
+
+input,textarea {
+ font:inherit;
+ color:var(--cream);
+ background:#0006;
+ border:1px solid #f6c56a66;
+ border-radius:14px;
+ padding:12px 16px;
+ width:100%;
+}
+
+.grid {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));
+ gap:18px;
+ width:min(1000px,100%);
+}
+
+.rv {
+ opacity:0;
+ transform:translateY(40px) scale(.94);
+ transition:.8s;
+}
+
+.rv.on {
+ opacity:1;
+ transform:none;
+}
+
+.rail {
+ display:flex;
+ gap:20px;
+ overflow-x:auto;
+ scroll-snap-type:x mandatory;
+ width:100%;
+ padding:30px 20px;
+}
+
+.mem {
+ flex:0 0 min(270px,78vw);
+ height:360px;
+ border-radius:18px;
+ border:1px solid #f6c56a66;
+ padding:22px;
+ display:flex;
+ flex-direction:column;
+ justify-content:flex-end;
+ text-align:left;
+ color:var(--cream);
+ position:relative;
+ overflow:hidden;
+}
+
+.mem i {
+ position:absolute;
+ top:45px;
+ left:50%;
+ translate:-50%;
+ font-size:6rem;
+ font-style:normal;
+}
+
+.mem b {
+ font:600 1.5rem Cinzel,serif;
+}
+
+.goal {
+ display:flex;
+ gap:14px;
+ align-items:center;
+ text-align:left;
+ cursor:pointer;
+ width:100%;
+}
+
+.goal input {
+ width:26px;
+ height:26px;
+ accent-color:var(--gold);
+ flex:none;
+}
+
+.goal.done {
+ background:#f6c56a30;
+ box-shadow:0 0 35px #f6c56a77;
+}
+
+.sky {
+ position:fixed;
+ left:50%;
+ bottom:-160px;
+ z-index:8;
+ width:90px;
+ height:120px;
+ border-radius:45% 45% 28% 28%;
+ background:radial-gradient(circle at 50% 80%,#fff6c0,#ffac3b 45%,#d9486e);
+ box-shadow:0 0 70px 25px #ffac3b88;
+ animation:fly 5s ease-in forwards;
+}
+
+.row {
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px;
+ justify-content:center;
+}
+
+@keyframes shine {
+ to {background-position:250%}
+}
+
+@keyframes pop {
+ from {scale:.2;opacity:0}
+}
+
+@keyframes count {
+ 0% {scale:2.2;opacity:0}
+ 30% {scale:1;opacity:1}
+ 100% {scale:.5;opacity:0}
+}
+
+@keyframes fly {
+ 30% {transform:translate(-90px,-40vh)}
+ 65% {transform:translate(20px,-80vh)}
+ to {transform:translate(-30px,-135vh) scale(.25);opacity:.3}
+}
+
+@media(max-width:600px) {
+ section {padding:60px 16px}
+}
+</style>
+</head>
+
+<body>
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+
+<script>
+const h=React.createElement;
+const {useState,useEffect,useRef}=React;
+
+const fx={
+ sparks:[],
+ rockets:[],
+ party:false
+};
+
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+const hues=[42,48,325,265,195,15];
+
+function burst(x,y,n=80) {
+ const hue=hues[Math.random()*hues.length|0];
+
+ for(let i=0;i<n;i++) {
+  const a=i/n*6.283;
+  const s=rnd(.5,6);
+
+  fx.sparks.push({
+   x,y,
+   vx:Math.cos(a)*s,
+   vy:Math.sin(a)*s,
+   life:1,
+   hue,
+   d:rnd(.009,.018),
+   r:rnd(1,2.4)
+  });
+ }
+}
+
+function launch() {
+ fx.rockets.push({
+  x:rnd(100,innerWidth-100),
+  y:innerHeight,
+  ty:rnd(100,innerHeight*.45)
+ });
+}
+
+function Sky() {
+ const ref=useRef();
+
+ useEffect(()=>{
+  const c=ref.current;
+  const g=c.getContext('2d');
+
+  let W,H,id,t=0;
+
+  const size=()=>{
+   W=innerWidth;
+   H=innerHeight;
+   c.width=W;
+   c.height=H;
+  };
+
+  const dot=(x,y,r,col)=>{
+   g.fillStyle=col;
+   g.beginPath();
+   g.arc(x,y,r,0,6.283);
+   g.fill();
+  };
+
+  const frame=()=>{
+   t++;
+
+   g.fillStyle='rgba(0,0,0,.2)';
+   g.fillRect(0,0,W,H);
+
+   if(t%90===0) launch();
+
+   fx.rockets=fx.rockets.filter(r=>{
+    r.y-=11;
+    dot(r.x,r.y,2.5,'#ffe7ad');
+
+    if(r.y>r.ty) return true;
+
+    burst(r.x,r.y);
+    return false;
+   });
+
+   fx.sparks=fx.sparks.filter(p=>{
+    p.x+=p.vx;
+    p.y+=p.vy;
+    p.vx*=.97;
+    p.vy=p.vy*.97+.05;
+    p.life-=p.d;
+
+    if(p.life<=0) return false;
+
+    dot(
+     p.x,p.y,p.r,
+     `hsla(${p.hue},100%,68%,${p.life})`
+    );
+
+    return true;
+   });
+
+   id=requestAnimationFrame(frame);
+  };
+
+  size();
+  frame();
+
+  addEventListener('resize',size);
+
+  return ()=>{
+   cancelAnimationFrame(id);
+   removeEventListener('resize',size);
+  };
+ },[]);
+
+ return h('canvas',{ref});
+}
+
+// Music
+let ac,master,timer,step=0;
+
+function music(on) {
+ if(!ac) {
+  const C=window.AudioContext||window.webkitAudioContext;
+  ac=new C();
+  master=ac.createGain();
+  master.connect(ac.destination);
+ }
+
+ ac.resume();
+ master.gain.value=on?1:0;
+
+ clearInterval(timer);
+
+ if(!on) return;
+
+ const chords=[
+  [261.6,329.6,392,493.9],
+  [220,261.6,329.6,392],
+  [174.6,220,261.6,329.6],
+  [196,246.9,293.7,392]
+ ];
+
+ const tone=(f,len,v,type)=>{
+  const o=ac.createOscillator();
+  const g=ac.createGain();
+  const n=ac.currentTime;
+
+  o.type=type;
+  o.frequency.value=f;
+
+  g.gain.setValueAtTime(.001,n);
+  g.gain.linearRampToValueAtTime(v,n+.03);
+  g.gain.exponentialRampToValueAtTime(.001,n+len);
+
+  o.connect(g);
+  g.connect(master);
+
+  o.start(n);
+  o.stop(n+len);
+ };
+
+ timer=setInterval(()=>{
+  const c=chords[(step/8|0)%4];
+  const i=step%8;
+
+  tone(c[[0,1,2,3,2,1,2,3][i]]*2,1.2,.07,'sine');
+
+  if(i===0) {
+   c.forEach(f=>tone(f,3,.025,'triangle'));
+  }
+
+  step++;
+ },340);
+}
+
+function Clock() {
+ const [now,set]=useState(new Date());
+
+ useEffect(()=>{
+  const i=setInterval(()=>set(new Date()),1000);
+  return ()=>clearInterval(i);
+ },[]);
+
+ const left=Math.max(0,new Date(2027,0,1)-now)/1000|0;
+
+ const p=n=>String(n).padStart(2,'0');
+
+ return h('div',{className:'glass'},
+  h('h2',null,now.toLocaleTimeString()),
+  h('p',null,left?
+   `${p(left/3600|0)}h ${p((left/60|0)%60)}m ${p(left%60)}s until midnight`:
+   '2027 is here!')
+ );
+}
+
+const wishes=[
+ ['Happiness','May small mornings surprise you with joy.'],
+ ['Success','May your hard work open new doors.'],
+ ['Friendship','May you keep people who support you.'],
+ ['Love','May you receive the love you deserve.'],
+ ['New beginnings','May you start again with a light heart.']
+];
+
+const memories=[
+ ['Moments','📸','#5b2a86','The laughs nobody filmed'],
+ ['Achievements','🏆','#8a5a14','Wins, big and quiet'],
+ ['Challenges','⛰️','#14507a','The hills you climbed'],
+ ['Lessons','🕯️','#7a1f52','What the year taught you']
+];
+
+const goals=[
+ ['Dream Bigger','Write down your biggest idea.'],
+ ['Work Harder','Show up every day.'],
+ ['Stay Positive','Find one good thing before sleeping.'],
+ ['Explore More','Try a new place, book or skill.'],
+ ['Become Better','Be kinder today than yesterday.']
+];
+
+function App() {
+
+ const [count,setCount]=useState(3);
+ const [entered,setEntered]=useState(false);
+ const [sound,setSound]=useState(false);
+ const [wish,setWish]=useState('');
+ const [fly,setFly]=useState(false);
+ const [sent,setSent]=useState('');
+ const [done,setDone]=useState({});
+ const [flip,setFlip]=useState({});
+ const [name,setName]=useState('');
+ const [party,setParty]=useState(false);
+
+ useEffect(()=>{
+  if(count>0) {
+   const t=setTimeout(()=>setCount(count-1),1000);
+   return ()=>clearTimeout(t);
+  }
+ },[count]);
+
+ const enter=()=>{
+  music(true);
+  setSound(true);
+  setEntered(true);
+  setTimeout(()=>{
+   document.getElementById('wishes').scrollIntoView();
+  },100);
+ };
+
+ const toggle=()=>{
+  music(!sound);
+  setSound(!sound);
+ };
+
+ const release=()=>{
+  if(!wish.trim()) {
+   setSent('Type your wish first!');
+   return;
+  }
+
+  setWish('');
+  setFly(true);
+  setSent('✨ Your wish is among the stars!');
+
+  setTimeout(()=>setFly(false),5000);
+ };
+
+ const greet=name.trim()?
+  `Happy New Year 2027, ${name.trim()}!`:
+  'Happy New Year 2027!';
+
+ const msg=`🎆 Happy New Year 2027! ✨ 365 new days, 365 new chances. May this year be your best chapter yet!`;
+
+ return h(React.Fragment,null,
+
+  h(Sky),
+
+  h('button',{
+   className:'sound',
+   onClick:toggle
+  },sound?'🔊 Sound on':'🔇 Sound off'),
+
+  h('main',null,
+
+   h('section',null,
+
+    count?
+     h('div',{className:'count',key:count},count):
+
+     h(React.Fragment,null,
+      h('p',{className:'script'},'Cheers to midnight'),
+      h('h1',null,'HAPPY NEW YEAR 2027!'),
+      h('p',null,'365 New Days. 365 New Chances. Infinite Possibilities.'),
+      h('button',{onClick:enter},'✨ Enter the Celebration'),
+      h(Clock)
+     )
+   ),
+
+   entered&&h(React.Fragment,null,
+
+    // Wishes section
+    h('section',{id:'wishes'},
+     h('h2',null,'Magical Wishes'),
+
+     h('div',{className:'grid'},
+      wishes.map((w,i)=>
+       h('article',{className:'glass',key:i},
+        h('div',{className:'script'},w[0]),
+        h('p',null,w[1])
+       )
+      )
+     )
+    ),
+
+    // Wish lantern
+    h('section',null,
+     h('h2',null,'Make a Wish'),
+
+     h('div',{className:'glass'},
+      h('textarea',{
+       rows:3,
+       value:wish,
+       placeholder:'In 2027, I wish…',
+       onChange:e=>setWish(e.target.value)
+      }),
+
+      h('button',{onClick:release},'Release My Wish'),
+
+      h('p',{className:'script'},sent)
+     ),
+
+     fly&&h('div',{className:'sky'})
+    ),
+
+    // Memories
+    h('section',null,
+     h('h2',null,'Memories of 2026'),
+     h('p',null,'Tap a card to turn it.'),
+
+     h('div',{className:'rail'},
+      memories.map((m,i)=>
+       h('button',{
+        key:i,
+        className:'mem',
+        style:{
+         background:`radial-gradient(circle at 50% 25%,${m[2]},#0a0a24 75%)`
+        },
+        onClick:()=>setFlip({...flip,[i]:!flip[i]})
+       },
+        !flip[i]&&h('i',null,m[1]),
+        h('b',null,m[0]),
+        h('span',null,flip[i]?'Remember the good moments.':m[3])
+       )
+      )
+     )
+    ),
+
+    // Goals
+    h('section',null,
+     h('h2',null,'2027 Goals'),
+
+     h('p',{className:'script'},
+      `${goals.filter((g,i)=>done[i]).length} of 5 completed`
+     ),
+
+     h('div',{className:'grid'},
+      goals.map((g,i)=>
+       h('label',{className:`glass goal ${done[i]?'done':''}`,key:i},
+        h('input',{
+         type:'checkbox',
+         checked:!!done[i],
+         onChange:()=>setDone({...done,[i]:!done[i]})
+        }),
+        h('span',null,
+         h('b',null,g[0]),
+         h('br'),
+         g[1]
+        )
+       )
+      )
+     )
+    ),
+
+    // Final celebration
+    h('section',null,
+     h('div',{className:'big'},'WELCOME',h('br'),'2027'),
+
+     h('button',{
+      onClick:()=>{
+       setParty(!party);
+       burst(innerWidth/2,innerHeight/3,150);
+      }
+     },party?'Celebrate Again':'🎉 Celebrate'),
+
+     h('p',null,'Tap anywhere in the sky for more fireworks.'),
+
+     h('div',{className:'glass'},
+      h('input',{
+       value:name,
+       placeholder:'Enter your name',
+       onChange:e=>setName(e.target.value)
+      }),
+
+      h('div',{className:'script'},greet),
+
+      h('a',{
+       className:'btn',
+       href:'https://wa.me/?text='+encodeURIComponent(msg),
+       target:'_blank'
+      },'Share on WhatsApp')
+     ),
+
+     h('p',{className:'script'},
+      'May this year become your best chapter yet!'
+     )
+    )
+   )
+  )
+ );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>
